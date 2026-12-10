@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elixir.SaiGon — Cộng đồng Elixir tại Sài Gòn</title>
+  <meta name="description" content="Chuỗi meetup kỹ thuật hằng tháng dành cho lập trình viên Elixir, Phoenix và Erlang tại Sài Gòn. Đăng kí tham gia Elixir.SaiGon #14: Elixir trong 2027?">
+  <link rel="canonical" href="https://elixir.upulse.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Elixir.SaiGon">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:url" content="https://elixir.upulse.io/">
+  <meta property="og:title" content="Elixir.SaiGon — Cộng đồng Elixir tại Sài Gòn">
+  <meta property="og:description" content="Meetup #14: Elixir trong 2027? — Thứ 4, 16/12/2026 · 19:00 ICT · Online. Miễn phí, chỉ cần email để giữ chỗ.">
+  <meta property="og:image" content="https://elixir.upulse.io/assets/img/og-event-14.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0E0E12">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="assets/app.css" rel="stylesheet">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top navigation -->
+    <header class="sticky top-0 z-30 border-b border-dark-outline-variant bg-dark-surface-container-lowest/95 backdrop-blur">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-[60px] md:h-[72px] flex items-center justify-between gap-gutter-lg">
+        <a href="./" class="flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">science</span>
+          <span class="font-headline text-headline-sm">Elixir.SaiGon</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Điều hướng chính">
+          <a href="#upcoming" class="font-label text-label-lg text-dark-primary">Sắp diễn ra</a>
+          <a href="#past" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Sự kiện đã qua</a>
+        </nav>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums"><span class="md:hidden">2027</span><span class="hidden md:inline">2027 · TP.HCM</span></span>
+          <button type="button" data-open-nav aria-label="Mở menu điều hướng" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Hero -->
+      <section class="fluted-cobalt-bg border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
+          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-balance">Cộng đồng Elixir việt nam</h1>
+            <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Chuỗi meetup kỹ thuật hằng tháng dành cho lập trình viên Elixir, Phoenix và Erlang tại Sài Gòn. Nơi mọi người cùng nhau chia sẻ mọi thứ từ mã nguồn thực tế, kinh nghiệm vận hành đến những suy nghĩ về tương lai của cộng đồng với AI.
+            </p>
+            <!-- Mobile hero CTA (from mobile design) -->
+            <button type="button" data-join class="btn-primary w-full min-h-[48px] md:hidden">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+              <span class="font-label text-label-lg" data-join-label>Tham gia Meetup #14</span>
+            </button>
+          </div>
+
+          <div id="community" class="lg:col-span-4">
+            <article class="md:rounded-md md:bg-dark-surface-container md:border md:border-dark-outline-variant md:p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="hidden md:flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm">Nhà giả kim Sài Gòn</h2>
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">bolt</span>
+              </header>
+              <p class="hidden md:block font-body text-body-md text-dark-on-surface-variant text-pretty">Chào đón cả người mới lẫn kỹ sư BEAM lâu năm.</p>
+              <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-md md:pt-gutter-sm border-t border-dark-outline-variant">
+                <div class="flex flex-col-reverse gap-gutter-xs">
+                  <dt class="font-body text-body-sm text-dark-on-surface-variant">Buổi meetup</dt>
+                  <dd class="font-headline text-headline-sm md:text-headline-md tabular-nums">14</dd>
+                </div>
+                <div class="flex flex-col-reverse gap-gutter-xs">
+                  <dt class="font-body text-body-sm text-dark-on-surface-variant">Nhà giả kim</dt>
+                  <dd class="font-headline text-headline-sm md:text-headline-md tabular-nums">90+</dd>
+                </div>
+                <div class="flex flex-col-reverse gap-gutter-xs">
+                  <dt class="font-body text-body-sm text-dark-on-surface-variant">Tham dự</dt>
+                  <dd class="font-headline text-headline-sm md:text-headline-md">Miễn phí</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming events -->
+      <section id="upcoming" class="max-w-[1200px] w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">Sự kiện sắp diễn ra</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Giữ chỗ trong 10 giây — chỉ cần email, không cần tạo tài khoản.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
+          <!-- Event #14 -->
+          <article class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="flex flex-col">
+              <a href="event-14.html" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/event-14.jpg" alt="Banner sự kiện Elixir.SaiGon #14: Elixir trong 2027?" width="1600" height="900" class="w-full aspect-video object-cover" fetchpriority="high">
+              </a>
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <time datetime="2026-12-16T19:00+07:00" class="font-label text-label-sm text-dark-primary tabular-nums">THỨ 4, 16/12/2026 · 19:00 ICT</time>
+                  <h3 class="font-headline text-headline-sm md:text-headline-md text-balance">
+                    <a href="event-14.html" class="hover:text-dark-primary transition-colors duration-state-change">Elixir.SaiGon #14: Elixir trong 2027?</a>
+                  </h3>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Trong làn sóng AI, vibe code, khi khắp nơi mọi người dùng prompt để code thì các elixir alchemist sẽ như thế nào? Hãy tham gia để cùng chia sẻ.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-join class="btn-primary flex-1 md:flex-none">
+                <span class="font-label text-label-lg" data-join-label>Tham gia ngay</span>
+              </button>
+              <a href="event-14.html" class="btn-secondary flex-1 md:flex-none">
+                <span class="font-label text-label-lg">Xem chi tiết</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Event #15 (teaser) -->
+          <article class="h-full rounded-md bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col justify-between">
+            <div class="flex flex-col">
+              <img src="assets/img/event-15.jpg" alt="Banner sự kiện Elixir.SaiGon #15: Upcoming" width="1600" height="900" loading="lazy" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <time datetime="2027-01-20T19:00+07:00" class="font-label text-label-sm text-dark-primary tabular-nums">THỨ 4, 20/01/2027 · 19:00 ICT</time>
+                  <h3 class="font-headline text-headline-sm md:text-headline-md text-balance">Elixir.SaiGon #15: Upcoming ...</h3>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Còn chần chờ gì mà không đăng kí chia sẻ ở buổi tiếp theo hỡi các alchemist.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" disabled class="btn-primary flex-1 md:flex-none">
+                <span class="font-label text-label-lg">Upcoming</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Past meetups (informational only) -->
+      <section id="past" class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+        <div class="max-w-[1200px] w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">Sự kiện đã qua</h2>
+            <p class="hidden md:block font-body text-body-md text-dark-on-surface-variant">Tài liệu và ghi chú kiến trúc từ các buổi gặp mặt gần đây tại Sài Gòn.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch">
+            <article class="h-full rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">THÁNG 1/2025</span>
+              <h3 class="font-title text-title-md md:font-headline md:text-headline-sm">#12 · Horde in action</h3>
+              <p class="font-body text-body-sm md:text-body-md text-dark-on-surface-variant text-pretty">Distributed supervisor / registry</p>
+            </article>
+            <article class="h-full rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">THÁNG 11/2024</span>
+              <h3 class="font-title text-title-md md:font-headline md:text-headline-sm">#11 · Outsmarting competitors by connecting software design to business impact.</h3>
+            </article>
+            <article class="h-full rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">THÁNG 10/2024</span>
+              <h3 class="font-title text-title-md md:font-headline md:text-headline-sm">#10 · Build a small chat service and deploy to AWS EC2</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">science</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant">Elixir.SaiGon · TP. Hồ Chí Minh, Việt Nam</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="./#upcoming" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Sự kiện sắp tới</a>
+          <a href="./#past" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Sự kiện đã qua</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Join modal + mobile nav drawer are injected by assets/app.js -->
+</body>
+</html>
