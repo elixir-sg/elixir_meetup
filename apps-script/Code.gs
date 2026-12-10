@@ -95,16 +95,60 @@ function json_(obj) {
 // Helpers to run manually from the Apps Script editor (select function → Run).
 // ---------------------------------------------------------------------------
 
-/** Logs upcoming events of CALENDAR_ID so you can copy the meetup's EVENT_ID. */
+/**
+ * Logs calendars you own/edit along with their CALENDAR_ID and events (window Dec 2026–Jan 2027
+ * plus the next 50 upcoming events) so you can copy both CALENDAR_ID and EVENT_ID.
+ */
 function listUpcomingEvents() {
-  const res = Calendar.Events.list(CONFIG.CALENDAR_ID, {
-    timeMin: new Date().toISOString(),
-    maxResults: 20,
-    singleEvents: true,
-    orderBy: 'startTime',
-  });
-  (res.items || []).forEach(function (ev) {
-    console.log('%s | %s | id = %s', ev.start.dateTime || ev.start.date, ev.summary, ev.id);
+  console.log('Account: %s', Session.getActiveUser().getEmail() || '(unknown)');
+  const calRes = Calendar.CalendarList.list({ minAccessRole: 'writer' });
+  const cals = calRes.items || [];
+  if (!cals.length) {
+    console.log('Không tìm thấy calendar nào có quyền chỉnh sửa.');
+    return;
+  }
+
+  const queries = [
+    {
+      timeMin: '2026-12-01T00:00:00+07:00',
+      timeMax: '2027-02-01T00:00:00+07:00',
+      maxResults: 50,
+      singleEvents: true,
+      orderBy: 'startTime',
+    },
+    {
+      timeMin: new Date().toISOString(),
+      maxResults: 50,
+      singleEvents: true,
+      orderBy: 'startTime',
+    },
+  ];
+
+  cals.forEach(function (cal) {
+    console.log('\n[Calendar] %s%s | CALENDAR_ID = %s',
+      cal.summary, cal.primary ? ' (primary)' : '', cal.id);
+    const seen = {};
+    const events = [];
+    queries.forEach(function (opts) {
+      const res = Calendar.Events.list(cal.id, opts);
+      (res.items || []).forEach(function (ev) {
+        if (ev.id && !seen[ev.id]) {
+          seen[ev.id] = true;
+          events.push(ev);
+        }
+      });
+    });
+
+    if (!events.length) {
+      console.log('  (không có sự kiện)');
+      return;
+    }
+    events.forEach(function (ev) {
+      console.log('  - %s | %s | EVENT_ID = %s',
+        (ev.start && (ev.start.dateTime || ev.start.date)) || '?',
+        ev.summary || '(không tiêu đề)',
+        ev.id);
+    });
   });
 }
 

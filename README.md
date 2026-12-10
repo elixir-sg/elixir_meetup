@@ -36,10 +36,10 @@ Có thể thử giao diện các trạng thái mà không cần backend bằng c
    - Mở `appsscript.json`, thay toàn bộ nội dung bằng file [apps-script/appsscript.json](apps-script/appsscript.json).
    - Mở `Code.gs`, thay toàn bộ nội dung bằng file [apps-script/Code.gs](apps-script/Code.gs).
    - Bấm 💾 Save.
-4. **Lấy Event ID:**
+4. **Lấy `CALENDAR_ID` và `EVENT_ID`:**
    - Chọn function `listUpcomingEvents` trên thanh công cụ → **Run**. Lần đầu chạy, Google sẽ hỏi quyền: chọn **Review permissions** → chọn tài khoản → *Advanced* → *Go to … (unsafe)* → **Allow**. Cảnh báo này xuất hiện vì script do chính bạn viết.
-   - Trong **Execution log**, tìm dòng của Meetup #14 rồi copy giá trị `id = …`.
-   - Dán giá trị đó vào `EVENT_ID` trong `CONFIG`. Nếu sự kiện không nằm trên calendar chính, đổi `CALENDAR_ID` thành Calendar ID tương ứng. Bấm Save.
+   - Hàm này sẽ quét toàn bộ các calendar mà tài khoản đang chạy có quyền sở hữu/chỉnh sửa (bao gồm cả calendar phụ dạng `...@group.calendar.google.com`). Trong **Execution log**, kiểm tra đúng dòng `Account:` là tài khoản sở hữu calendar, tìm sự kiện Meetup #14 rồi copy cả `CALENDAR_ID` (nếu không phải `primary`) và `EVENT_ID`.
+   - Dán hai giá trị đó vào `CONFIG.CALENDAR_ID` và `CONFIG.EVENT_ID` trong `Code.gs`. Bấm Save.
 5. Chọn function `checkSetup` → **Run**. Log phải hiện `OK: "…" … Guest list is now hidden.`
 6. **Deploy → New deployment**:
    - Select type ⚙️ → **Web app**

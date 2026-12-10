@@ -2,7 +2,7 @@
 window.ESG_CONFIG = {
   // Google Apps Script Web App URL (ends with /exec). See README → "Deploy Apps Script".
   // While empty, the join form shows the "Thêm vào Google Calendar" fallback instead.
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbxidTzJXSCCaHas90rXJLW1ifOIBJj2N-RQVzBsUKQioDayvSxT4Wo0e9fHi-KILPfJ/exec',
 
   event: {
     number: 14,
