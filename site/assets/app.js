@@ -266,4 +266,56 @@
   applyEndedState();
   const msLeft = new Date(ev.end).getTime() - Date.now();
   if (msLeft > 0 && msLeft < 2 ** 31 - 1) setTimeout(applyEndedState, msLeft + 1000);
+
+  // ---------- Social share ----------
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+
+  document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+    let timer = null;
+    const iconEl = btn.querySelector('[data-copy-icon]');
+    const labelEl = btn.querySelector('[data-copy-label]');
+    const defaultLabel = labelEl ? labelEl.textContent : 'Sao chép link';
+    btn.addEventListener('click', async () => {
+      try {
+        await copyText(btn.dataset.copyLink || location.href);
+        if (iconEl) iconEl.textContent = 'check';
+        if (labelEl) labelEl.textContent = 'Đã sao chép!';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (iconEl) iconEl.textContent = 'link';
+          if (labelEl) labelEl.textContent = defaultLabel;
+        }, 2000);
+      } catch (err) {
+        console.error('[copy]', err);
+      }
+    });
+  });
+
+  if (typeof navigator.share === 'function') {
+    const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href || location.href;
+    document.querySelectorAll('[data-native-share]').forEach((btn) => {
+      btn.classList.remove('hidden');
+      btn.classList.add('inline-flex');
+      btn.addEventListener('click', () => {
+        navigator.share({
+          title: ev.title || document.title,
+          text: ev.meta || '',
+          url: canonicalUrl,
+        }).catch(() => {});
+      });
+    });
+  }
 })();
